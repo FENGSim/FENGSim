@@ -38,6 +38,7 @@ void SlicePhaseTestMain (int argc, char** argv) {
       Configuration
     */
     cura::Application::getInstance().current_slice = new cura::Slice(1);
+
     /*!
       And a few settings that we want to default.
     */
@@ -71,6 +72,7 @@ void SlicePhaseTestMain (int argc, char** argv) {
     const cura::coord_t initial_layer_thickness = scene.settings.get<cura::coord_t>("layer_height_0");
     constexpr bool variable_layer_height = false;
     constexpr std::vector<cura::AdaptiveLayer>* variable_layer_height_values = nullptr;
+
     /*!
       Since Cura expects input in meters but converts it to millimeters,
       the height will be scaled by a factor of 1000.
