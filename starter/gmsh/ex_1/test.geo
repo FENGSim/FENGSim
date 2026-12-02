@@ -15,4 +15,4 @@ Rectangle(2) = {0, 0, 0, 1, 1};
 //BooleanDifference(3) = { Surface{2}; Delete; } { Surface{1}; };
 Coherence;
 
-Mesh.CharacteristicLengthMax = 0.02;
+Mesh.CharacteristicLengthMax = 0.1;
