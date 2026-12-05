@@ -10,6 +10,10 @@
 #include <vtkActor.h>
 #include <vtkProperty.h>
 
+#include "IVtkTools_ShapePicker.hxx"
+#include "IVtkOCC_Shape.hxx"
+#include "IVtkTools_ShapeDataSource.hxx"
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -42,6 +46,9 @@ MainWindow::MainWindow(QWidget *parent)
     renderer->ResetCamera();
     renderWindow->Render();
 
+    vtkSmartPointer<IVtkTools_ShapePicker> aPicker;
+    aPicker = vtkSmartPointer<IVtkTools_ShapePicker>::New();
+    aPicker->SetRenderer(renderer);
 }
 
 MainWindow::~MainWindow()
