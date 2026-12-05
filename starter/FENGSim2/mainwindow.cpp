@@ -1,26 +1,51 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
+#include "QVTKOpenGLNativeWidget.h"
+
+#include <vtkGenericOpenGLRenderWindow.h>
+#include <vtkRenderer.h>
+#include <vtkDataSetReader.h>
+#include <vtkDataSetMapper.h>
+#include <vtkActor.h>
+#include <vtkProperty.h>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-}
 
-#include "QVTKOpenGLNativeWidget.h"
-
-MainWindow::~MainWindow()
-{
     QVTKOpenGLNativeWidget* vtkWidget = new QVTKOpenGLNativeWidget(this);
     this->setCentralWidget(vtkWidget);
 
-//    vtkNew<vtkGenericOpenGLRenderWindow> renderWindow;
-//    vtkWidget->setRenderWindow(renderWindow);
+    vtkSmartPointer<vtkGenericOpenGLRenderWindow> renderWindow =
+        vtkSmartPointer<vtkGenericOpenGLRenderWindow>::New();
+    vtkWidget->setRenderWindow(renderWindow);
 
-//    vtkNew<vtkRenderer> renderer;
-//    renderWindow->AddRenderer(renderer);
+    vtkSmartPointer<vtkRenderer> renderer = vtkSmartPointer<vtkRenderer>::New();
+    renderer->SetBackground(0.1, 0.2, 0.3);
+    renderWindow->AddRenderer(renderer);
 
+    vtkSmartPointer<vtkDataSetReader> reader = vtkSmartPointer<vtkDataSetReader>::New();
+    reader->SetFileName("your_file.vtk");
+    reader->Update();
+
+    vtkSmartPointer<vtkDataSetMapper> mapper = vtkSmartPointer<vtkDataSetMapper>::New();
+    mapper->SetInputConnection(reader->GetOutputPort());
+
+    vtkSmartPointer<vtkActor> actor = vtkSmartPointer<vtkActor>::New();
+    actor->SetMapper(mapper);
+    actor->GetProperty()->SetColor(1.0, 0.8, 0.2);
+
+    renderer->AddActor(actor);
+    renderer->ResetCamera();
+    renderWindow->Render();
+
+}
+
+MainWindow::~MainWindow()
+{
     delete ui;
 }
 
