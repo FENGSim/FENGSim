@@ -1,0 +1,2 @@
+source ../../omniverse/OV/ovui-main/ovui/.venv/bin/activate
+python ex_1.py
