@@ -3,6 +3,8 @@
 #include "TopoDS_Shape.hxx"
 #include "BRepPrimAPI_MakeBox.hxx"
 
+#include "vtkCamera.h"
+
 VTKWidget::VTKWidget()
 {
     vtkSmartPointer<vtkGenericOpenGLRenderWindow> renderWindow =
@@ -11,6 +13,7 @@ VTKWidget::VTKWidget()
 
     renderer = vtkSmartPointer<vtkRenderer>::New();
     renderer->SetBackground(0.1, 0.2, 0.3);
+    //renderer->GetActiveCamera()->SetParallelProjection(1);
     renderWindow->AddRenderer(renderer);
 
     aPicker = vtkSmartPointer<IVtkTools_ShapePicker>::New();
@@ -59,8 +62,11 @@ void VTKWidget::mouseMoveEvent(QMouseEvent* event)
     }
 }
 
+
+
 void VTKWidget::MouseMove( Qt::MouseButtons nFlags, const QPoint point )
 {
+    std::cout << "vtk Paral proj: " << renderer->GetActiveCamera()->GetParallelProjection() << std::endl;
     double x = point.x()*devicePixelRatioF();
     double y = point.y()*devicePixelRatioF();
     aPicker->SetSelectionMode(SM_Solid);
