@@ -1,0 +1,6 @@
+rm ovphysx-0.8.1.tar.gz
+rm -rf ovphysx
+wget https://github.com/NVIDIA-Omniverse/PhysX/archive/refs/tags/ovphysx-0.8.1.tar.gz
+mkdir ovphysx
+tar -xzf ovphysx-0.8.1.tar.gz -C ovphysx --strip-components=1
+rm ovphysx-0.8.1.tar.gz
