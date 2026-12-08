@@ -1,2 +1,4 @@
-source ../../omniverse/OV/ovui-main/ovui/.venv/bin/activate
+cd ../../omniverse/ovui
+source .venv/bin/activate
+cd ../../starter/ovui
 python ex_1.py
