@@ -1,2 +1,13 @@
-wget https://github.com/Open-Cascade-SAS/OCCT/archive/refs/tags/V7_9_3.tar.gz
-tar -xzf V7_9_3.tar.gz
+rm v0.3.1.tar.gz
+rm -rf ovui
+wget https://github.com/NVIDIA-Omniverse/ovui/archive/refs/tags/v0.3.1.tar.gz
+mkdir ovui
+tar -xzf v0.3.1.tar.gz -C ovui --strip-components=1
+rm v0.3.1.tar.gz
+
+cd ovui
+python3 -m venv .venv
+source .venv/bin/activate
+sudo apt -y install gcc-11 g++-11
+cd ovui
+CC=gcc-11 CXX=g++-11 CMAKE_C_COMPILER=gcc-11 CMAKE_CXX_COMPILER=g++-11 pip install .
