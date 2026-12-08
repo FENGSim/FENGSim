@@ -15,7 +15,7 @@ set(CMAKE_CUDA_COMPILER /usr/local/cuda-12.8/bin/nvcc)
 set(CMAKE_CUDA_HOST_COMPILER /usr/bin/g++-13)
 
 # Set CUDA architecture flags (adjust based on your GPU)
-# Common values: 61 (Pascal), 75 (Turing), 86 (Ampere), 89 (Ada)
+# Common values: 61 (Pascal), 75 (Turing), 86 (Ampere), 89 (Ada), 120 (Blackwell)
 set(CMAKE_CUDA_ARCHITECTURES 120)
 
 # Add executable
