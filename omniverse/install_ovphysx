@@ -6,4 +6,4 @@ tar -xzf ovphysx-0.8.1.tar.gz -C ovphysx --strip-components=1
 rm ovphysx-0.8.1.tar.gz
 
 
-#FENGSim/omniverse/ovphysx/physx/documentation/platformreadme/linux/README_LINUX.md
+# read FENGSim/omniverse/ovphysx/physx/documentation/platformreadme/linux/README_LINUX.md
