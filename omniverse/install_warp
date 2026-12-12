@@ -6,4 +6,4 @@ tar -xzf v1.20.1.tar.gz -C warp --strip-components=1
 rm v1.20.1.tar.gz
 
 cd warp
-uv run python build_lib.py --cuda-path=/usr/local/cuda-12.8
+#uv run python build_lib.py --cuda-path=/usr/local/cuda-12.8
