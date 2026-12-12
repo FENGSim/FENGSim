@@ -1,0 +1,8 @@
+rm v1.20.1.tar.gz
+rm -rf warp
+wget https://github.com/NVIDIA/warp/archive/refs/tags/v1.20.1.tar.gz
+mkdir warp
+tar -xzf v1.20.1.tar.gz -C warp --strip-components=1
+rm v1.20.1.tar.gz
+
+

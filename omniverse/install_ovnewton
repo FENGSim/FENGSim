@@ -1,0 +1,6 @@
+rm v0.3.0.tar.gz
+rm -rf ovnewton
+wget https://github.com/NVIDIA-Omniverse/ovnewton/archive/refs/tags/v0.3.0.tar.gz
+mkdir ovnewton
+tar -xzf v0.3.0.tar.gz -C ovnewton --strip-components=1
+rm v0.3.0.tar.gz
