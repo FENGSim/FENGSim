@@ -4,3 +4,9 @@ wget https://github.com/NVIDIA-Omniverse/ovnewton/archive/refs/tags/v0.3.0.tar.g
 mkdir ovnewton
 tar -xzf v0.3.0.tar.gz -C ovnewton --strip-components=1
 rm v0.3.0.tar.gz
+
+#cd ovnewton
+#uv vene
+#source .vene/bin/active
+#uv sync
+#uv pip install .
