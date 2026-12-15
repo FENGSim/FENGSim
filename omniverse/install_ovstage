@@ -1,0 +1,13 @@
+rm v0.4.0.tar.gz
+rm -rf ovstage
+wget https://github.com/NVIDIA-Omniverse/ovstage/archive/refs/tags/v0.4.0.tar.gz
+mkdir ovstage
+tar -xzf v0.4.0.tar.gz -C ovstage --strip-components=1
+rm v0.4.0.tar.gz
+
+cd ovstage/examples/c/minimal/
+mkdir build
+cd build
+cmake ..
+make -j8
+./minimal

@@ -1,26 +1,20 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
+#include "vtkwidget.h"
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-}
 
-#include "QVTKOpenGLNativeWidget.h"
+    VTKWidget* vtkWidget = new VTKWidget();
+    this->setCentralWidget(vtkWidget);
+}
 
 MainWindow::~MainWindow()
 {
-    QVTKOpenGLNativeWidget* vtkWidget = new QVTKOpenGLNativeWidget(this);
-    this->setCentralWidget(vtkWidget);
-
-//    vtkNew<vtkGenericOpenGLRenderWindow> renderWindow;
-//    vtkWidget->setRenderWindow(renderWindow);
-
-//    vtkNew<vtkRenderer> renderer;
-//    renderWindow->AddRenderer(renderer);
-
     delete ui;
 }
 
