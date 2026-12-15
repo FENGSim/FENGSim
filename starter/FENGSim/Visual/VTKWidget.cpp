@@ -142,6 +142,10 @@ VTKWidget::VTKWidget (QWidget *parent) : QVTKOpenGLWidget(parent)
         meas_source[i] = 0;
         meas_target[i] = 0;
     }
+    meas_cloud_target_actor = vtkSmartPointer<vtkActor>::New();
+    meas_cloud_source_actor = vtkSmartPointer<vtkActor>::New();
+    renderer->AddActor(meas_cloud_target_actor);
+    renderer->AddActor(meas_cloud_source_actor);
 
 
 
@@ -2090,8 +2094,12 @@ void VTKWidget::MeasureClearCloudTarget()
 
 void VTKWidget::MeasureClearAll()
 {
-    renderer->RemoveActor(meas_cloud_target_actor);
-    renderer->RemoveActor(meas_cloud_source_actor);
+    //renderer->RemoveActor(meas_cloud_target_actor);
+    //renderer->RemoveActor(meas_cloud_source_actor);
+    //meas_cloud_target_actor = vtkSmartPointer<vtkActor>::New();
+    //meas_cloud_source_actor = vtkSmartPointer<vtkActor>::New();
+    renderer->AddActor(meas_cloud_target_actor);
+    renderer->AddActor(meas_cloud_source_actor);
     renderer->RemoveActor(meas_cad_actor);
     renderer->RemoveActor(meas_cloud_icp_actor);
     renderer->RemoveActor(meas_gdt_actor);
@@ -2099,13 +2107,9 @@ void VTKWidget::MeasureClearAll()
         renderer->RemoveActor(meas_bnd_actors[i]);
     meas_bnd_actors.clear();
     selected_bnd_id.clear();
-    meas_cloud_target_actor = vtkSmartPointer<vtkActor>::New();
-    meas_cloud_source_actor = vtkSmartPointer<vtkActor>::New();
     meas_cad_actor = vtkSmartPointer<vtkActor>::New();
     meas_cloud_icp_actor = vtkSmartPointer<vtkActor>::New();
     meas_gdt_actor = vtkSmartPointer<vtkActor>::New();
-    renderer->AddActor(meas_cloud_target_actor);
-    renderer->AddActor(meas_cloud_source_actor);
     renderer->AddActor(meas_cad_actor);
     renderer->AddActor(meas_cloud_icp_actor);
     renderer->AddActor(meas_gdt_actor);
@@ -2483,7 +2487,7 @@ void VTKWidget::MeasureImportTarget(std::string name, QString path)
 
     meas_cloud_target_actor->SetMapper(mapper);
     meas_cloud_target_actor->GetProperty()->SetPointSize(6);
-    meas_cloud_target_actor->GetProperty()->SetColor(255,0,0);
+    meas_cloud_target_actor->GetProperty()->SetColor(0,0,255);
 
 }
 
@@ -3765,25 +3769,25 @@ void VTKWidget::Machining2MPMPlot (QString file_name, QString file_name2) {
     renderer->AddActor(machining2_mpm_part_actor);
 
     // tool
-//    vtkSmartPointer<vtkPolyDataReader> reader2 = vtkSmartPointer<vtkPolyDataReader>::New();
-//    reader2->SetFileName(file_name2.toStdString().c_str());
-//    reader2->Update();
+    //    vtkSmartPointer<vtkPolyDataReader> reader2 = vtkSmartPointer<vtkPolyDataReader>::New();
+    //    reader2->SetFileName(file_name2.toStdString().c_str());
+    //    reader2->Update();
 
-//    cout << "file: " << file_name.toStdString() << endl;
-//    //double stop; cin>>stop;
-//    vtkSmartPointer<vtkPolyDataMapper> mapper2 = vtkSmartPointer<vtkPolyDataMapper>::New();
-//    mapper2->SetInputConnection(reader2->GetOutputPort());
-//    mapper2->Update();
+    //    cout << "file: " << file_name.toStdString() << endl;
+    //    //double stop; cin>>stop;
+    //    vtkSmartPointer<vtkPolyDataMapper> mapper2 = vtkSmartPointer<vtkPolyDataMapper>::New();
+    //    mapper2->SetInputConnection(reader2->GetOutputPort());
+    //    mapper2->Update();
 
-//    renderer->RemoveActor(machining2_mpm_tool_actor);
-//    machining2_mpm_tool_actor = vtkSmartPointer<vtkActor>::New();
-//    machining2_mpm_tool_actor->SetMapper(mapper2);
-//    machining2_mpm_tool_actor->GetProperty()->EdgeVisibilityOn();
-//    machining2_mpm_tool_actor->GetProperty()->SetPointSize(5);
-//    machining2_mpm_tool_actor->GetProperty()->SetColor(237.0/255.0,125.0/255.0,49.0/255.0);
-//    machining2_mpm_tool_actor->SetPickable(false);
-//    machining2_mpm_tool_actor->SetSelected(false);
-//    renderer->AddActor(machining2_mpm_tool_actor);
+    //    renderer->RemoveActor(machining2_mpm_tool_actor);
+    //    machining2_mpm_tool_actor = vtkSmartPointer<vtkActor>::New();
+    //    machining2_mpm_tool_actor->SetMapper(mapper2);
+    //    machining2_mpm_tool_actor->GetProperty()->EdgeVisibilityOn();
+    //    machining2_mpm_tool_actor->GetProperty()->SetPointSize(5);
+    //    machining2_mpm_tool_actor->GetProperty()->SetColor(237.0/255.0,125.0/255.0,49.0/255.0);
+    //    machining2_mpm_tool_actor->SetPickable(false);
+    //    machining2_mpm_tool_actor->SetSelected(false);
+    //    renderer->AddActor(machining2_mpm_tool_actor);
 
 
     renderer->ResetCameraClippingRange();
