@@ -2458,31 +2458,31 @@ void VTKWidget::MeasureImportSource(std::string name, QString path)
 
 void VTKWidget::MeasureImportTarget(std::string name, QString path)
 {
-    meas_reader->SetFileName(name.c_str());
-    meas_reader->Update();
-    meas_us->SetInputConnection(meas_reader->GetOutputPort());
-    meas_us->SetConfigurationStyleToLeafSize();
-    meas_us->SetLeafSize(0.5,0.5,0.5);
-    meas_us->Update();
-    std::cout << meas_us->GetOutput()->GetNumberOfCells() << std::endl;
+    meas_reader_target->SetFileName(name.c_str());
+    meas_reader_target->Update();
+    meas_us_target->SetInputConnection(meas_reader_target->GetOutputPort());
+    meas_us_target->SetConfigurationStyleToLeafSize();
+    meas_us_target->SetLeafSize(0.5,0.5,0.5);
+    meas_us_target->Update();
+    std::cout << meas_us_target->GetOutput()->GetNumberOfCells() << std::endl;
     vtkSmartPointer<vtkCellArray> cells = vtkSmartPointer<vtkCellArray>::New();
-    for (int i=0; i<meas_us->GetOutput()->GetNumberOfPoints(); i++)
+    for (int i=0; i<meas_us_target->GetOutput()->GetNumberOfPoints(); i++)
     {
         vtkSmartPointer<vtkVertex> vertex = vtkSmartPointer<vtkVertex>::New();
         vertex->GetPointIds()->SetNumberOfIds(1);
         vertex->GetPointIds()->SetId(0,i);
         cells->InsertNextCell(vertex);
     }
-    meas_us->GetOutput()->SetVerts(cells);
+    meas_us_target->GetOutput()->SetVerts(cells);
 
     vtkSmartPointer<vtkSimplePointsWriter> meas_scene_writer =  vtkSmartPointer<vtkSimplePointsWriter>::New();
     meas_scene_writer->SetDecimalPrecision(5);
-    meas_scene_writer->SetInputConnection(meas_reader->GetOutputPort());
+    meas_scene_writer->SetInputConnection(meas_reader_target->GetOutputPort());
     meas_scene_writer->SetFileName((path + QString("/data/meas/fengsim_meas_target.vtk")).toStdString().c_str());
     meas_scene_writer->Write();
 
     vtkSmartPointer<vtkPolyDataMapper> mapper = vtkSmartPointer<vtkPolyDataMapper>::New();
-    mapper->SetInputConnection(meas_us->GetOutputPort());
+    mapper->SetInputConnection(meas_us_target->GetOutputPort());
     mapper->Update();
 
     meas_cloud_target_actor->SetMapper(mapper);

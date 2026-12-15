@@ -262,7 +262,9 @@ private:
     vtkSmartPointer<vtkActor> meas_scene;
     std::vector<vtkSmartPointer<vtkActor>> meas_bnd_actors;
     vtkSmartPointer<vtkSTLReader> meas_reader = vtkSmartPointer<vtkSTLReader>::New();
+    vtkSmartPointer<vtkSTLReader> meas_reader_target = vtkSmartPointer<vtkSTLReader>::New();
     vtkSmartPointer<vtkVoxelGrid> meas_us =  vtkSmartPointer<vtkVoxelGrid>::New();
+    vtkSmartPointer<vtkVoxelGrid> meas_us_target =  vtkSmartPointer<vtkVoxelGrid>::New();
     double meas_target[3];
     double meas_source[3];
     int meas_scene_tri_num;
