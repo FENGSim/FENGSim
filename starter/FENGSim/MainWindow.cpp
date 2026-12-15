@@ -2750,9 +2750,26 @@ void MainWindow::AMOpenCAD()
 
     // file name
     QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), "../AM/data",
-                                                    tr("CAD Files (*.stp *.step)"),
+                                                    tr("CAD Files (*.stp *.step *.stl)"),
                                                     0 , QFileDialog::DontUseNativeDialog);
     if (fileName.isNull()) return;
+
+
+
+    QFileInfo fi(fileName);
+    QString suffix = fi.suffix().toLower();   // 自动去掉点，且不区分大小写
+    if (suffix == "stl") {
+        cout << fileName.toStdString().c_str() << endl;
+        cout << (meas_path+QString("/data/am/am.stl")).toStdString().c_str() << endl;
+        QFile::remove(meas_path + "/data/am/am.stl");
+        QFile::copy(fileName, meas_path + "/data/am/am.stl");
+        vtk_widget->AMImportSTL();
+        additive_manufacturing_dock->ui->pushButton_17->setChecked(true);
+        return;
+    }
+
+
+
     char* ch;
     QByteArray ba = fileName.toLatin1();
     ch=ba.data();
