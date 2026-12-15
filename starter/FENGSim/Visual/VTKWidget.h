@@ -285,6 +285,7 @@ public:
     void MeasureVTKICP ();
     void MeasureExportModel ();
     void MeasureImportSource (std::string name, QString path);
+    void MeasureImportTarget (std::string name, QString path);
     void MeasureImportSource2 (QString path);
     void MeasurePlotCAD (TopoDS_Shape S, bool t = true);
     void MeasurePlotCAD2 (TopoDS_Shape S, bool t = true);

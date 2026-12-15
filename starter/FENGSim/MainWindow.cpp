@@ -1791,9 +1791,23 @@ void MainWindow::MeasureOpenCAD()
 
     // file name
     QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), "../GDT/data/example_atos",
-                                                    tr("CAD Files (*.stp *.step)"),
+                                                    tr("CAD Files (*.stp *.step *.stl)"),
                                                     0 , QFileDialog::DontUseNativeDialog);
     if (fileName.isNull()) return;
+
+
+    QFileInfo fi(fileName);
+    QString suffix = fi.suffix().toLower();   // 自动去掉点，且不区分大小写
+
+    if (suffix == "stl") {
+        vtk_widget->MeasureClearAll();
+        vtk_widget->MeasureImportTarget(fileName.toStdString(),meas_path);
+        vtk_widget->MeasureImportSource2(meas_path);
+        return;
+    }
+
+
+
     QFile::remove("./data/meas/fengsim_meas_scene.vtk");
     char* ch;
     QByteArray ba = fileName.toLatin1();
