@@ -14,7 +14,8 @@ int main (int argc, char** argv) {
     Parameters pa;
     ReadParameters(pa);
     PointCloud<PointXYZ> _cloud_source, cloud_source, _cloud_target, cloud_target, cloud_sacia, cloud_icp;
-    import_mesh("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/mesh/fengsim_mesh.vtk",_cloud_target);
+    //import_mesh("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/mesh/fengsim_mesh.vtk",_cloud_target);
+    import_pc("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/meas/fengsim_meas_target.vtk",_cloud_target);
     import_pc("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/meas/fengsim_meas_source.vtk",_cloud_source);
     std::cout << "source num: " << _cloud_source.size() << std::endl;
     std::cout << "target num: " << _cloud_target.size() << std::endl;
