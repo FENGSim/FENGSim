@@ -2765,6 +2765,7 @@ void MainWindow::AMOpenCAD()
         QFile::copy(fileName, meas_path + "/data/am/am.stl");
         vtk_widget->AMImportSTL();
         additive_manufacturing_dock->ui->pushButton_17->setChecked(true);
+        measure_stl = true;
         return;
     }
 
@@ -2889,7 +2890,9 @@ void MainWindow::AMSetSTLVisible()
 
 void MainWindow::AMSTL2Slices()
 {
-    if (am_parts->size() == 0) return;
+    if (am_parts->size() == 0)
+        if (!measure_stl)
+            return;
     ofstream out;
     QString file = meas_path+QString("/../AM/build/AM/conf/m++conf");
     std::cout << file.toStdString() << std::endl;

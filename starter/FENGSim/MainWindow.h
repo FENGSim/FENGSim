@@ -330,6 +330,7 @@ private:
     int meas_line_num = 0;
     double meas_tran[6];
     int measure_exe_id;
+    bool measure_stl = false;
 public:
     QString meas_path;
 public slots:
