@@ -9,6 +9,30 @@
 #include "vtkPolyData.h"
 #include "vtkPolyDataWriter.h"
 
+void Export2MBdyn (std::vector<std::vector<cura::PolygonsPart>> ppp, cura::Slicer slicer) {
+    double scale = 1e6;
+    std::ofstream out;
+    out.open("../../mbdyn/robot/ur3.traj");
+    out << "# point 1(3) --- point 2(3) --- orientation(3) --- velocity(1)" << std::endl;
+    for(int i=0; i<slicer.layers.size(); i++) {
+	const cura::SlicerLayer& layer = slicer.layers[i];
+	for (int j=0; j<ppp[i].size(); j++) {
+	    for (int k=0; k<ppp[i][j].size(); k++) {
+		for (int l=0; l<ppp[i][j][k].size()-1; l++) {
+		    out << ppp[i][j][k][l].X / scale  << " "
+			<< ppp[i][j][k][l].Y / scale  << " "
+			<< slicer.layers[i].z / scale << " "
+			<< ppp[i][j][k][l+1].X / scale  << " "
+			<< ppp[i][j][k][l+1].Y / scale  << " "
+			<< slicer.layers[i].z / scale << " "
+			<< "90 0 0 1"
+			<< std::endl;
+		}
+	    }
+	}
+    }
+}
+
 void PolygonsPart2VTK (cura::PolygonsPart pp, double z, std::vector<std::vector<cura::PolygonsPart>> ppp, cura::Slicer slicer) {
     int n = 0;
     vtkSmartPointer<vtkCellArray> lines = vtkSmartPointer<vtkCellArray>::New();

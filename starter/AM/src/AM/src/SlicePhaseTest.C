@@ -92,6 +92,7 @@ void SlicePhaseTestMain (int argc, char** argv) {
 	ppp.push_back(pp);
     }
     Export2VTK(vtkfile,ppp,slicer);
+    Export2MBdyn(ppp,slicer);
 
     return;
     /*!
@@ -115,4 +116,4 @@ void SlicePhaseTestMain (int argc, char** argv) {
     Export2Cli4Mesh(clifile4meshing,slicer,initial_layer_thickness,layer_thickness,cube_mesh.getAABB().min.z);
 }
 
-
+    
