@@ -381,6 +381,7 @@ private:
     int am_sim_num;
     QTimer* am_timer =  new QTimer;
     AMConfig amconfig;
+    bool am_read_stl = false;
 public slots:
     void AMOpenCAD ();
     void AMSetCADVisible ();

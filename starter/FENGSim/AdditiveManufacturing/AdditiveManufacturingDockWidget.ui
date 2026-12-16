@@ -370,6 +370,9 @@
            <property name="decimals">
             <number>5</number>
            </property>
+           <property name="maximum">
+            <double>9999.989999999999782</double>
+           </property>
            <property name="value">
             <double>0.250000000000000</double>
            </property>
@@ -1927,10 +1930,10 @@
   </layout>
  </widget>
  <resources>
-  <include location="../MeshWindow.qrc"/>
-  <include location="../AMWindow.qrc"/>
   <include location="../MeasureWidnow.qrc"/>
   <include location="../MainWindow.qrc"/>
+  <include location="../MeshWindow.qrc"/>
+  <include location="../AMWindow.qrc"/>
   <include location="../FEMWindow.qrc"/>
   <include location="../CADWindow.qrc"/>
  </resources>
