@@ -69,9 +69,23 @@ void import_mesh (std::string filename, pcl::PointCloud<pcl::PointXYZ>::Ptr pc) 
     std::ifstream is(filename);
     const int len = 256;
     char L[len];
-
-    for (int i=0; i<5; i++)
+    bool type = false;
+    for (int i=0; i<5; i++) {
         is.getline(L,len);
+	if (!type) {
+	    if (std::strcmp(L,"# vtk DataFile Version 2.0")==0) {
+		std::cout << L << std::endl;
+		double stop; std::cin >> stop;
+		type = true;
+		continue;
+	    }
+	    else {
+		double stop; std::cin >> stop;
+		import_pc("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/mesh/fengsim_mesh.vtk",pc);
+		return;
+	    }
+	}
+    }
     double n;
     sscanf(L,"%*s %lf %*s", &n);
     //std::cout << n << std::endl;
@@ -89,9 +103,21 @@ void import_mesh (std::string filename, pcl::PointCloud<pcl::PointXYZ> &pc) {
     std::ifstream is(filename);
     const int len = 256;
     char L[len];
-
-    for (int i=0; i<5; i++)
+    bool type = false;
+    for (int i=0; i<5; i++) {
         is.getline(L,len);
+    	if (!type) {
+	    if (std::strcmp(L,"# vtk DataFile Version 2.0")==0) {
+		type = true;
+		continue;
+	    }
+	    else {
+		import_pc("./../../build-FENGSim-Desktop_Qt_5_12_12_GCC_64bit-Debug/data/mesh/fengsim_mesh.vtk",pc);
+		return;
+	    }
+	}
+    }
+    
     double n;
     sscanf(L,"%*s %lf %*s", &n);
     //std::cout << n << std::endl;
