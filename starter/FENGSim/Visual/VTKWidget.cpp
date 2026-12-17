@@ -2478,8 +2478,9 @@ void VTKWidget::MeasureImportTarget(std::string name, QString path)
     vtkSmartPointer<vtkSimplePointsWriter> meas_scene_writer =  vtkSmartPointer<vtkSimplePointsWriter>::New();
     meas_scene_writer->SetDecimalPrecision(5);
     meas_scene_writer->SetInputConnection(meas_reader_target->GetOutputPort());
-    meas_scene_writer->SetFileName((path + QString("/data/meas/fengsim_meas_target.vtk")).toStdString().c_str());
+    meas_scene_writer->SetFileName((path + QString("/data/mesh/fengsim_mesh.vtk")).toStdString().c_str());
     meas_scene_writer->Write();
+    std::cout << (path + QString("/data/mesh/fengsim_mesh.vtk")).toStdString().c_str() << std::endl;
 
     vtkSmartPointer<vtkPolyDataMapper> mapper = vtkSmartPointer<vtkPolyDataMapper>::New();
     mapper->SetInputConnection(meas_us_target->GetOutputPort());
