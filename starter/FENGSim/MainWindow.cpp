@@ -2417,7 +2417,7 @@ void MeasureThread2::run () {
     if (measure_exe_id == 2)
     {
         std::cout << "surface profile run in " << path.toStdString() << std::endl;
-        proc->start("fengsim_meas");
+        proc->start("multix");
     }
     else if (measure_exe_id == 3)
     {
