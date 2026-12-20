@@ -1,0 +1,4 @@
+cd ../../omniverse/warp/
+source .venv/bin/activate
+cd ../../starter/warp
+python ex_1.py
