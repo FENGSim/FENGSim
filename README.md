@@ -77,6 +77,10 @@ There exist various solvers designed for nonlinear solid mechanics, computationa
 ## Metal Forming
 
 <div align="center">
+<img decoding="async" src="image/orthcutting.png" width="1800">
+</div>
+
+<div align="center">
 <img decoding="async" src="image/metalforming.jpg" width="1800">
 </div>
 
